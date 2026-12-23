@@ -212,14 +212,30 @@ vim.filetype.add({
 
 -- The Best Plugin
 --- Angular component navigation
+vim.keymap.set('n', '<leader>c', function()
+    local file = vim.fn.expand('%')
+    local file, ext = file:match('(.*)%.(.*)')
+    if vim.fn.filereadable(file .. '.c') == 1 then
+        vim.cmd('e ' .. file .. '.c')
+        return
+    end
+    print("No C counterpart found for " .. file)
+end)
 vim.keymap.set('n', '<leader>h', function()
     local file = vim.fn.expand('%')
     local file, ext = file:match('(.*)%.(.*)')
-    if vim.fn.filereadable(file .. '.html') == 1 then
-        vim.cmd('e ' .. file .. '.html')
-        return
+    if ext == "c" then
+        if vim.fn.filereadable(file .. '.h') == 1 then
+            vim.cmd('e ' .. file .. '.h')
+            return
+        end
+    else
+        if vim.fn.filereadable(file .. '.html') == 1 then
+            vim.cmd('e ' .. file .. '.html')
+            return
+        end
     end
-    print("No html counterpart found for " .. file)
+    print("No html or .h counterpart found for " .. file)
 end)
 
 vim.keymap.set('n', '<leader>s', function()
